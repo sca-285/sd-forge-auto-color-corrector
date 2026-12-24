@@ -6,5 +6,11 @@
  "Keep the Mood": "keep-the-mood.jpg",
  "Repair Only": "repair-only.jpg",
  "Tone Only": "tone-only.jpg",
- "Old Photo Scan": "old-photo-scan.jpg"
+ "Old Photo Scan": "old-photo-scan.jpg",
+ "Portrait": "portrait.jpg",
+ "Night & Low Light": "night-low-light.jpg",
+ "Landscape": "landscape.jpg",
+ "Product & Studio": "product-studio.jpg",
+ "Cast Only": "cast-only.jpg",
+ "Straighten Only": "straighten-only.jpg"
 }

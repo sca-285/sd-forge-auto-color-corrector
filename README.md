@@ -41,7 +41,7 @@ Complete looks, from the first extension to the last.
 
 | Look | Auto Color Corrector | Optical Realism | Digital Mastering |
 |---|---|---|---|
-| Clean commercial portrait | Natural | Portrait 85mm f/1.8 | Portrait: Studio Skin |
+| Clean commercial portrait | Portrait | Portrait 85mm f/1.8 | Portrait: Studio Skin |
 | Fashion editorial | Natural | Retro Glass | Portrait: Editorial Crisp |
 | Bridal, dreamy | Gentle | Portrait f/1.2 Dreamy | Portrait: Soft Glamour |
 | Backlit at golden hour | Keep the Mood | Backlit Rim Light | Mood: Golden Hour |
@@ -50,11 +50,11 @@ Complete looks, from the first extension to the last.
 | Sixties holiday slide | Natural | Street 35mm f/5.6 | Film: Kodachrome |
 | Hong Kong neon night | Keep the Mood | Night City Glow | Auteur: Chungking Neon |
 | Lamp-lit interior, romance | Keep the Mood | Pro-Mist Cinema | Auteur: Mood for Love |
-| Rainy city at night | Keep the Mood | Anamorphic Night | Auteur: Saigon Rain |
+| Rainy city at night | Night & Low Light | Anamorphic Night | Auteur: Saigon Rain |
 | Summer blockbuster | Standard | Anamorphic Flare | Cinema: Blockbuster |
 | Neo-noir detective | Keep the Mood | Dusty Night Film | Cinema: Neo-Noir Blue |
 | Classic black & white | Standard | Heavy Film Grain | B&W: Classic Silver |
-| Mountain landscape | Standard | Landscape Aerial Haze | Film: Velvia |
+| Mountain landscape | Landscape | Landscape Aerial Haze | Film: Velvia |
 | Misty northern coast | Keep the Mood | Foggy Morning | Auteur: Nordic Noir |
 | Day for night | Natural | Subtle Real Camera | Cinema: Day for Night |
 | House party | Natural | Digital Flash | Mood: Flash Snapshot |
@@ -77,7 +77,7 @@ Digital Mastering preset appears at least once.
 | Optical Realism | Digital Mastering | Auto Color Corrector |
 |---|---|---|
 | Subtle Real Camera | Natural: Clean Polish · Natural: Crisp Clear · Film: Travel Ektar · Cinema: Day for Night | Natural |
-| Portrait 85mm f/1.8 | Portrait: Studio Skin · Portrait: Golden Skin · Film: Portra Golden · Splash: Subject in Colour | Natural |
+| Portrait 85mm f/1.8 | Portrait: Studio Skin · Portrait: Golden Skin · Film: Portra Golden · Splash: Subject in Colour | Portrait |
 | Portrait f/1.2 Dreamy | Portrait: Soft Glamour · Mood: Lavender Dusk · Auteur: Pastel Symmetry · Film: Portra Golden | Gentle |
 | Street 35mm f/5.6 | Natural: Vivid Pop · Film: Kodachrome · Auteur: Matte Street · Film: Cool Slide Stock · Splash: Golden Yellow · Splash: Red Accent | Standard |
 | Macro Close-up | Natural: HDR Detail · Film: Emerald · Film: Velvia · Natural: Vivid Pop | Standard |
@@ -87,12 +87,12 @@ Digital Mastering preset appears at least once.
 | Pro-Mist Cinema | Cinema: Teal & Orange · Auteur: Mood for Love · Auteur: 2046 · Auteur: Golden Anamorphic | Keep the Mood |
 | Anamorphic Flare | Cinema: Blockbuster · Cinema: Desert Heat · Auteur: Golden Anamorphic · Cinema: Teal & Orange | Standard |
 | Night City Glow | Auteur: Chungking Neon · Mood: Cyberpunk Neon · Film: Red Neon Night · Auteur: Saigon Rain | Keep the Mood |
-| Landscape Aerial Haze | Film: Velvia · Mood: Golden Hour · Mood: Autumn Warmth · B&W: Infrared · Cinema: Day for Night | Standard |
+| Landscape Aerial Haze | Film: Velvia · Mood: Golden Hour · Mood: Autumn Warmth · B&W: Infrared · Cinema: Day for Night | Landscape |
 | Foggy Morning | Natural: Soft Matte · Mood: Blue Hour · Auteur: Nordic Noir · Mood: Arctic Cold | Keep the Mood |
 | Backlit Rim Light | Mood: Golden Hour · Portrait: Golden Skin · Auteur: Golden Anamorphic · Mood: Lavender Dusk | Keep the Mood |
 | Dusty Night Film | Cinema: Dusty Night · Cinema: Neo-Noir Blue · Cinema: Moody Dark · Auteur: Fallen Angels | Keep the Mood |
 | Digital Flash | Mood: Flash Snapshot · Film: Cross Process · Natural: Vivid Pop | Natural |
-| Anamorphic Night | Cinema: Neo-Noir Blue · Auteur: Saigon Rain · Cinema: Digital Green · Auteur: 2046 | Keep the Mood |
+| Anamorphic Night | Cinema: Neo-Noir Blue · Auteur: Saigon Rain · Cinema: Digital Green · Auteur: 2046 | Night & Low Light |
 | Star Filter Night | Auteur: Happy Together · Mood: Blue Hour · Film: Tungsten Amber | Keep the Mood |
 | Cathedral Light | Film: Tungsten Amber · Cinema: Moody Dark · Auteur: Sickly Thriller · B&W: Classic Silver | Keep the Mood |
 | Miniature World | Mood: Anime Vivid · Natural: Vivid Pop · Auteur: Pastel Symmetry · Film: Kodachrome | Standard |
@@ -108,6 +108,8 @@ Digital Mastering preset appears at least once.
 Keep the Mood is the right correction for any picture whose colour or
 darkness is the point (night, neon, candle light, fog); Repair Only for
 looks that deliberately degrade the picture; Old Photo Scan for real scans.
+Night & Low Light is the one for a dark picture that is noisy rather than
+moody; Portrait and Landscape suit their subjects under any camera.
 
 ## What Auto does
 
@@ -154,8 +156,14 @@ carousel; Reset goes back to the stock settings.
 | Gentle | Everything at half strength |
 | Full Fix | Everything at full strength, horizon levelling included |
 | Keep the Mood | For a deliberately warm, cool or dark picture: keeps its cast, contrast and colour |
+| Portrait | For people: colour cast and exposure fixed in full; skin colour, contrast and texture spared (light noise reduction, no colour or contrast changes) |
+| Night & Low Light | For dark pictures: noise cleaned in full, half the cast of the lights kept, no contrast or colour changes |
+| Landscape | For wide outdoor views: flat contrast and dull colour lifted, horizon levelled |
+| Product & Studio | For catalogue shots: cast removed in full, clean blacks and whites; exposure and colour strength off, so a white backdrop stays white and the product keeps its own colour |
 | Repair Only | JPEG blocking and noise |
 | Tone Only | Black & white points, exposure and contrast |
+| Cast Only | White balance only |
+| Straighten Only | Horizon levelling only |
 | Old Photo Scan | Every fix at full, no low-key / high-key protection |
 
 A preset never touches the reference picture or its strength. The X/Y/Z plot
@@ -201,7 +209,7 @@ lib_acc/repair.py                 JPEG blocking, noise and horizon: measuring an
 lib_acc/controls.py               every control, declared once (UI, PNG info)
 lib_acc/gpu.py                    GPU or CPU: checks free VRAM, asks Forge to make room
 lib_acc/xyz.py                    X/Y/Z plot axes
-lib_acc/presets.py                the eight presets
+lib_acc/presets.py                the fourteen presets
 lib_acc/carousel.py               the preset carousel (HTML)
 javascript/acc_carousel.js        the preset carousel (clicks, filter, scroll)
 preset_icons/                     the preset icons, one picture per preset

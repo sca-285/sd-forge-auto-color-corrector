@@ -12,3 +12,9 @@ Each icon is a photo from the [Open Images](https://storage.googleapis.com/openi
 | Repair Only | [MADRID](https://www.flickr.com/photos/130517132@N06/16499080702) | Ángela Ojeda Heyper |
 | Tone Only | [Leland River Fog](https://www.flickr.com/photos/farlane/127468148) | Andrew McFarlane |
 | Old Photo Scan | [Charlie Flashbacks' Mother / May 1967](https://www.flickr.com/photos/flashbackswiki/4589621243) | flashbacks.com |
+| Portrait | [Composite](https://www.flickr.com/photos/vairoj/4389552487) | ong |
+| Night & Low Light | [East 6th Street](https://www.flickr.com/photos/philliecasablanca/5533118534) | Phil Whitehouse |
+| Landscape | [From the weekend](https://www.flickr.com/photos/janhelge69/19859562799) | Jan-Helge69 |
+| Product & Studio | [Ugi Blog#1 Samples 5-8](https://www.flickr.com/photos/28628632@N04/3616314732) | David Bulger |
+| Cast Only | [Main Lobby in Cedars](https://www.flickr.com/photos/sodaniechea/7510940252) | Sodanie Chea |
+| Straighten Only | [IMG_4567](https://www.flickr.com/photos/samualpedrete/5382490777) | Samu |

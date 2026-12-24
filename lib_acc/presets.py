@@ -39,15 +39,49 @@ _P = {
     "Old Photo Scan": dict(
         strength=1.0, wb=1.0, levels=1.0, exposure=0.8, contrast=0.8, saturation=1.0,
         jpeg=1.0, denoise=1.0, en_horizon=True, protect_intent=False),
+    # People: a cast or a wrong exposure shows first on skin, so those are
+    # fixed in full; colour strength and contrast stay off (skin colour and
+    # modelling are the look) and noise is only lightly smoothed, so pores
+    # and fine hair keep their texture.
+    "Portrait": dict(
+        wb=1.0, en_contrast=False, en_saturation=False, levels=0.6, denoise=0.4),
+    # Dark pictures: noise is the fault there, so it is cleaned at full; a
+    # coloured light is half the picture, so half the cast stays. Exposure
+    # only rescues a truly black frame (the low-key guard does the rest).
+    "Night & Low Light": dict(
+        keep_mood=0.5, denoise=1.0, exposure=0.5, en_contrast=False, en_saturation=False),
+    # Outdoor wide views: haze-flat contrast and dull colour lifted, a
+    # tilted horizon levelled.
+    "Landscape": dict(
+        strength=0.9, wb=0.8, levels=1.0, exposure=0.7, contrast=0.9, saturation=1.0,
+        denoise=0.5, en_horizon=True),
+    # Catalogue and studio shots: colour has to be true, so the cast goes in
+    # full and blacks and whites are set; colour strength stays off so a
+    # product keeps its own colour. Exposure stays off: Auto reads a clipped
+    # white backdrop as overexposure and would pull the whole shot down.
+    "Product & Studio": dict(
+        strength=1.0, wb=1.0, levels=1.0, en_exposure=False, contrast=0.5, en_saturation=False,
+        denoise=0.6),
+    "Cast Only": dict(
+        _ALL_OFF, strength=1.0, en_wb=True, wb=1.0),
+    "Straighten Only": dict(
+        _ALL_OFF, strength=1.0, en_horizon=True),
 }
 
-PRESETS = {name: {**DEFAULTS, **p} for name, p in _P.items()}
+# Carousel order: the everyday presets, the scenes, the single fixes, restore.
+ORDER = ["Standard", "Natural", "Gentle", "Full Fix", "Keep the Mood",
+         "Portrait", "Night & Low Light", "Landscape", "Product & Studio",
+         "Repair Only", "Tone Only", "Cast Only", "Straighten Only", "Old Photo Scan"]
+
+PRESETS = {name: {**DEFAULTS, **_P[name]} for name in ORDER}
 CHOICES = [CUSTOM, *PRESETS]
 
 CATEGORIES = {
     "Standard": "Everyday", "Natural": "Everyday", "Gentle": "Everyday", "Full Fix": "Everyday",
     "Keep the Mood": "Everyday", "Repair Only": "Focused", "Tone Only": "Focused",
     "Old Photo Scan": "Restore",
+    "Portrait": "Scene", "Night & Low Light": "Scene", "Landscape": "Scene", "Product & Studio": "Scene",
+    "Cast Only": "Focused", "Straighten Only": "Focused",
 }
 
 DESCRIPTIONS = {
@@ -59,4 +93,10 @@ DESCRIPTIONS = {
     "Repair Only": "JPEG blocking and noise, nothing else: colour and tone stay as they are.",
     "Tone Only": "Black & white points, exposure and contrast only; colour untouched.",
     "Old Photo Scan": "For faded scans and old phone pictures: every fix at full, no low-key / high-key protection.",
+    "Portrait": "For people: colour cast and exposure fixed in full, skin colour, contrast and texture spared.",
+    "Night & Low Light": "For dark pictures: noise cleaned in full, half the cast of the lights kept, the dark kept dark.",
+    "Landscape": "For wide outdoor views: haze-flat contrast and dull colour lifted, horizon levelled.",
+    "Product & Studio": "For catalogue shots: true neutral colour, clean blacks and whites, a white backdrop kept white.",
+    "Cast Only": "White balance only: removes a colour cast, tone and colour strength untouched.",
+    "Straighten Only": "Levels a tilted horizon (crops a little), nothing else.",
 }
