@@ -9,6 +9,8 @@ picture's own histogram and colours.
 
 ![Before / after](reference.jpg)
 
+<img src="docs/panel.webp" width="560" alt="The Auto Color Corrector panel in txt2img">
+
 ## Where it fits
 
 Three extensions split the work the way a photo is made, and run in this
