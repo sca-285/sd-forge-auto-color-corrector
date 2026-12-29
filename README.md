@@ -177,6 +177,20 @@ The console prints a line per image, and PNG info carries it:
 
     Auto Color Corrector found: cast: warm 0.10, green 0.24 -> corrected · levels: 0.00..0.96 -> 0..1
 
+## Extras tab
+
+The same panel, presets and sliders are also in **Extras**, for pictures that are
+already made: a single image, a batch or a folder. Tick any combination of this
+extension and Living Skin, Optical Realism and Digital Mastering there; whatever the
+click order, they run after the upscalers and face restorers as Auto Color
+Corrector, Living Skin, Optical Realism, Digital Mastering. The two panels are
+separate: ticking one in Extras changes nothing in txt2img. The settings used are
+written to the picture's `postprocessing` PNG info. A picture that already carries
+Auto Color Corrector in its PNG info gets a warning, since Extras would apply it a
+second time.
+
+**Settings > Postprocessing** can change the order or hide the panel from Extras.
+
 ## VRAM
 
 Before it touches the GPU, the extension checks how much VRAM is
@@ -211,6 +225,7 @@ lib_acc/repair.py                 JPEG blocking, noise and horizon: measuring an
 lib_acc/controls.py               every control, declared once (UI, PNG info)
 lib_acc/gpu.py                    GPU or CPU: checks free VRAM, asks Forge to make room
 lib_acc/xyz.py                    X/Y/Z plot axes
+lib_acc/extras.py                 the panel in the Extras tab
 lib_acc/presets.py                the fourteen presets
 lib_acc/carousel.py               the preset carousel (HTML)
 javascript/acc_carousel.js        the preset carousel (clicks, filter, scroll)
