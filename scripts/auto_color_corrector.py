@@ -5,7 +5,7 @@ import sys
 import traceback
 
 import gradio as gr
-from modules import devices, script_callbacks, scripts
+from modules import devices, script_callbacks, scripts, scripts_postprocessing
 from modules.ui_components import InputAccordion
 
 EXTENSION_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -19,7 +19,7 @@ from lib_acc.controls import (  # noqa: E402
 )
 from lib_acc.presets import CATEGORIES, DESCRIPTIONS, NOT_IN_PRESETS, PRESETS  # noqa: E402
 from lib_acc.reference import reference_html  # noqa: E402
-from lib_acc import gpu, xyz  # noqa: E402
+from lib_acc import extras, gpu, xyz  # noqa: E402
 
 GUIDE = ("*Fixes only what is wrong (JPEG blocks, noise, colour cast, exposure, contrast, dull colour) "
          "and leaves a good picture alone. Runs before Optical Realism and Digital Mastering.*")
@@ -71,7 +71,9 @@ class Script(scripts.Script):
         return scripts.AlwaysVisible
 
     def ui(self, is_img2img):
-        tab = "img2img" if is_img2img else "txt2img"
+        return self.panel("img2img" if is_img2img else "txt2img")
+
+    def panel(self, tab):
         comps = {}
 
         def add(name):
@@ -163,3 +165,25 @@ class Script(scripts.Script):
         # Hand the VRAM PyTorch cached for the correction back, so the next
         # generation's model gets all of it.
         devices.torch_gc()
+
+
+class AutoColorCorrectorExtras(scripts_postprocessing.ScriptPostprocessing):
+    """The panel in the Extras tab, for pictures that are already made."""
+    name = "Auto Color Corrector"
+    # After the upscalers (1000) and face restorers (2000, 3000), and in the
+    # family's own order: Auto Color Corrector, Living Skin, Optical Realism,
+    # Digital Mastering. Settings > Postprocessing can reorder or hide it.
+    order = 3110
+    extra_only = True    # reForge: do not offer it for txt2img, which has the panel
+
+    def ui(self):
+        self.script = Script()
+        return extras.controls(self.script.panel("extras"), ["enabled", "reference", *NAMES])
+
+    def process_firstpass(self, pp, enabled=False, **args):
+        if enabled:
+            extras.warn_if_applied(pp.image, INFOTEXT_KEY, self.name)
+
+    def process(self, pp, enabled=False, **args):
+        if enabled:
+            extras.run(self.script, pp, [enabled, *args.values()])
